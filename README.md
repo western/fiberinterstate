@@ -38,6 +38,10 @@ app.Listen(":3000", fiber.ListenConfig{
 
 ```
 
+## Code example
+
+[Open cmd folder](cmd)
+
 ## Inside the controller
 
 ```golang
@@ -46,9 +50,9 @@ import (
     fis "github.com/western/fiberinterstate"
 )
 
-res, err := fis.Get(key string) (string, error)
-err := fis.Set(key, value string) (error)
-err := fis.Delete(key string) (error)
+res, err := fis.Get(key string)
+err := fis.Set(key, value string)
+err := fis.Delete(key string)
 
 ```
 
@@ -90,7 +94,10 @@ Benchmarks show measurable improvement (10-20% more throughput) for:
     <img src="https://github.com/western/fiberinterstate/blob/dev/img/scheme-02.jpg?raw=true" width="60%" />
 </p>
 
+## History
 
+### 0.2.0
+- [x] add binary proto
 
 
 
