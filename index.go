@@ -2,16 +2,12 @@ package fiberinterstate
 
 import (
 	//"fmt"
-	//"time"
-	//"errors"
-	//"os"
-	//"strconv"
 	"context"
-	"strings"
 
-	"github.com/gofiber/fiber/v3"
-	//ipc "github.com/james-barrow/golang-ipc"
+	transport "github.com/western/fiberinterstate/transport6"
+
 	badger "github.com/dgraph-io/badger/v4"
+	"github.com/gofiber/fiber/v3"
 )
 
 type Config struct {
@@ -30,7 +26,7 @@ var FiberInterstateConfig Config
 var MasterPID int
 var Children_pids []int
 
-// Constructor
+// Middleware constructor
 func New(config ...Config) func(fiber.Ctx) {
 
 	cfg := Config{}
@@ -59,88 +55,17 @@ func New(config ...Config) func(fiber.Ctx) {
 
 	if !fiber.IsChild() {
 
-		go server_start(cfg)
+		go NewIPCServer(cfg)
 
 	} else {
 
-		//go client_start()
+		NewIPCClient()
 	}
 
 	// Return middleware
 	return func(c fiber.Ctx) {
 		c.Next()
 	}
-}
-
-// --------------------------------------------------------------------------------------------------------------------------------------
-
-// Start server. Inner function
-func server_start(cfg Config) {
-
-	EventLogAdd("IPCServer", "server_start", "starting")
-
-	EventLogAdd("IPCServer", "Start", "connect to badger")
-	bh, err := ConnectToBadger(cfg.BadgerDirectory)
-	if err != nil {
-		panic(err)
-	}
-	cfg.BadgerHandler = bh
-
-	Dbse.Badger = bh
-	Dbse.BadgerEnable = true
-
-	// ----------------------------------------------------------------
-
-	srv := NewIPCServer()
-
-	srv.OnMessage(func(h *hub, c *client, id int, msg string) {
-
-		//fmt.Println("msg=", msg)
-
-		text_command := strings.Split(msg, ":")
-		if len(text_command) == 2 {
-
-			//fmt.Println("text_command=", text_command)
-
-			if text_command[0] == "GET" {
-				ret, err := BadgerGetOne(text_command[1])
-
-				if err == nil {
-					c.outbox <- ret
-				} else {
-
-					//fmt.Println("return err=", err.Error(), " for val=", text_command[1])
-
-					c.outbox <- []byte("(empty)")
-				}
-			}
-
-			if text_command[0] == "DEL" {
-
-				BadgerDel(text_command[1])
-
-				c.outbox <- []byte("(del done)")
-			}
-
-		}
-
-		if len(text_command) == 3 {
-
-			//fmt.Println("text_command=", text_command)
-
-			if text_command[0] == "SET" {
-
-				BadgerSet(text_command[1], text_command[2])
-
-				c.outbox <- []byte("(set done)")
-			}
-
-		}
-
-	})
-
-	srv.Start()
-
 }
 
 // --------------------------------------------------------------------------------------------------------------------------------------
@@ -172,7 +97,15 @@ func Get(key string) (string, error) {
 
 		EventLogAdd("FI", "Get", "CHILD", key)
 
-		return ClientImmediateRequest(context.Background(), []byte("GET:"+key))
+		req := transport.Request{
+			ID:      CLT.GetMessageID(),
+			Command: "GET",
+			Body:    []byte(key),
+		}
+
+		bytes_arr, _ := ClientImmediateRequest2(context.Background(), req.ToEnvelope("request"))
+
+		return string(bytes_arr), nil
 
 	} else {
 
@@ -203,7 +136,13 @@ func Set(key, val string) error {
 
 		EventLogAdd("FI", "Set", "CHILD", key)
 
-		_, err := ClientImmediateRequest(context.Background(), []byte("SET:"+key+":"+val))
+		req := transport.Request{
+			ID:      CLT.GetMessageID(),
+			Command: "SET",
+			Body:    []byte(key + ":" + val),
+		}
+
+		_, err := ClientImmediateRequest2(context.Background(), req.ToEnvelope("request"))
 
 		return err
 
@@ -236,7 +175,13 @@ func Delete(key string) error {
 
 		EventLogAdd("FI", "Delete", "CHILD", key)
 
-		_, err := ClientImmediateRequest(context.Background(), []byte("DEL:"+key))
+		req := transport.Request{
+			ID:      CLT.GetMessageID(),
+			Command: "DEL",
+			Body:    []byte(key),
+		}
+
+		_, err := ClientImmediateRequest2(context.Background(), req.ToEnvelope("request"))
 
 		return err
 

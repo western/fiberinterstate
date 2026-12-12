@@ -2,10 +2,12 @@ package fiberinterstate
 
 import (
 	//"fmt"
-	"errors"
 	"os"
+	//"path"
+	"errors"
 
 	badger "github.com/dgraph-io/badger/v4"
+	"github.com/dgraph-io/badger/v4/options"
 )
 
 type DBSE struct {
@@ -23,7 +25,17 @@ func ConnectToBadger(pathToBadger string) (*badger.DB, error) {
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
-	opts := badger.DefaultOptions(pathToBadger)
+	//opts := badger.DefaultOptions(pathToBadger)
+
+	opts := badger.DefaultOptions(pathToBadger).
+		WithMemTableSize(16 << 20).
+		WithNumMemtables(2).
+		WithNumLevelZeroTables(2).
+		WithNumLevelZeroTablesStall(4).
+		WithBlockCacheSize(16 << 20).
+		WithValueLogFileSize(32 << 20).
+		WithNumCompactors(2).
+		WithCompression(options.None)
 
 	// one of DEBUG, INFO, WARNING or ERROR levels
 	// The default value of LoggingLevel is INFO
