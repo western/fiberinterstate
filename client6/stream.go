@@ -10,11 +10,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	//conf "github.com/western/sockets/conf6"
 	share "github.com/western/fiberinterstate/share6"
 	transport "github.com/western/fiberinterstate/transport6"
-	//share "github.com/western/http-here/v2/internal/fiberinterstate/share6"
-	//transport "github.com/western/http-here/v2/internal/fiberinterstate/transport6"
 )
 
 // ------------------------------------------------------------------------------------------------------------------------------------------

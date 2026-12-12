@@ -6,11 +6,8 @@ import (
 	//"fmt"
 	"time"
 
-	//share "github.com/western/http-here/v2/internal/fiberinterstate/share6"
 	client "github.com/western/fiberinterstate/client6"
 	transport "github.com/western/fiberinterstate/transport6"
-	//client "github.com/western/http-here/v2/internal/fiberinterstate/client6"
-	//transport "github.com/western/http-here/v2/internal/fiberinterstate/transport6"
 )
 
 var CLT *client.TClient

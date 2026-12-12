@@ -6,7 +6,6 @@ import (
 
 	server "github.com/western/fiberinterstate/server6"
 	transport "github.com/western/fiberinterstate/transport6"
-	//share "github.com/western/http-here/v2/internal/fiberinterstate/share6"
 )
 
 func NewIPCServer(cfg Config) {
@@ -34,8 +33,6 @@ func NewIPCServer(cfg Config) {
 		panic(err)
 	}
 
-	//srv.ON(server.ClientConnect, handleClientConnect)
-
 	srv.ON(server.ClientRead, handleClientRead)
 
 	err = srv.Start()
@@ -47,14 +44,6 @@ func NewIPCServer(cfg Config) {
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------
-
-/*
-func handleClientConnect(c *server.BClient) {
-
-    EventLogAdd("handleClientConnect", "event")
-
-}
-*/
 
 func handleClientRead(c *server.BClient, envl transport.Envelope) {
 

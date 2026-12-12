@@ -2,13 +2,10 @@ package client6
 
 import (
 	"encoding/gob"
-	//"errors"
-	//"fmt"
 	"net"
 	"sync"
 
 	transport "github.com/western/fiberinterstate/transport6"
-	//transport "github.com/western/http-here/v2/internal/fiberinterstate/transport6"
 )
 
 // ------------------------------------------------------------------------------------------------------------------------------------------

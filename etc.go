@@ -50,6 +50,7 @@ func socketPath() string {
 
 // -------------------------------------------------------------------------------------------------------------------------------------
 
+/*
 type InnerMessage struct {
 	Id   string `json:"id"`
 	Type int    `json:"type"`
@@ -100,6 +101,7 @@ func (im *InnerMessage) SetType(type_ int) {
 func (im *InnerMessage) SetData(data_ []byte) {
 	im.Data = data_
 }
+*/
 
 // -------------------------------------------------------------------------------------------------------------------------------------
 
@@ -116,12 +118,14 @@ func RandStringRunes(n int) string {
 	return string(b)
 }
 
+/*
 type EventLogConfig struct {
 	isClient bool
 	isServer bool
 	Tag      string
 	Msg      string
 }
+*/
 
 // | [pid] [datetime] [tag] message
 

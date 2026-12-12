@@ -1,10 +1,7 @@
 package client6
 
 import (
-	//share "github.com/western/sockets/share6"
 	transport "github.com/western/fiberinterstate/transport6"
-	//share "github.com/western/http-here/v2/internal/fiberinterstate/share6"
-	//transport "github.com/western/http-here/v2/internal/fiberinterstate/transport6"
 )
 
 // ------------------------------------------------------------------------------------------------------------------------------------------
